@@ -1,6 +1,7 @@
 with open("Duomenis.txt", "r") as f:
     n = int(f.readline())
 
+    max_duomenys=[]
     visos_komandos = []
     visi_laikai = []
     duomenys = []
@@ -21,8 +22,9 @@ with open("Duomenis.txt", "r") as f:
             laikas = float(dalys[3 + j * 2])
             eilutes_laikai.append(laikas)
         visi_laikai.append(eilutes_laikai)
+        max_duomenys.append(eilute)
 
-        duomenys.append((uzduotis, komanda, laikas))
+        duomenys.append((uzduotis, visos_komandos, visi_laikai))
 maximumas = 0.0
 for klausimas in visi_laikai:
     for klausimo_laikas in klausimas:
@@ -30,13 +32,26 @@ for klausimas in visi_laikai:
             maximumas=klausimo_laikas
 
 
+
+
+
+
 sunkus_klausimai = []
-for indeksas in range(len(visi_laikai)):
-    if maximumas in visi_laikai[indeksas]:
-        sunkus_klausimai.append(klausimai[indeksas])
-print("sunkus klausimai yra:",  sunkus_klausimai)
+for kiekis in range(len(visi_laikai)):
+    if maximumas in visi_laikai[kiekis]:
+        sunkus_klausimai.append(klausimai[kiekis])
 
 
+
+suma = 0
+
+for komandisnininkai in visos_komandos:
+    for l in range(len(max_duomenys)):
+        for g in range(len(max_duomenys[l])):
+            if komandisnininkai == max_duomenys[l][g]:
+                kiekis += 1
+                suma = suma + int(max_duomenys[l][g + 1])
+print(suma)
         
 
 
