@@ -31,28 +31,30 @@ for klausimas in visi_laikai:
         if klausimo_laikas > maximumas:
             maximumas=klausimo_laikas
 
-
-
-
-
-
 sunkus_klausimai = []
 for kiekis in range(len(visi_laikai)):
     if maximumas in visi_laikai[kiekis]:
         sunkus_klausimai.append(klausimai[kiekis])
 
-
-
 suma = 0
-
+komandu_stats = []
 for komandisnininkai in visos_komandos:
+    kiekis = 0
+    suma = 0.0
     for l in range(len(max_duomenys)):
         for g in range(len(max_duomenys[l])):
             if komandisnininkai == max_duomenys[l][g]:
                 kiekis += 1
-                suma = suma + int(max_duomenys[l][g + 1])
-print(suma)
-        
+                suma += float(max_duomenys[l][g + 1])
+    komandu_stats.append((komandisnininkai, kiekis, suma))    
+print(komandu_stats)
+
+print(f"{maximumas:.1f}")
+print(" ".join(sunkus_klausimai))
+for komanda, kiekis, suma in komandu_stats:
+    print(f"{komanda} {kiekis} {suma}")
+
+
 
 
 
